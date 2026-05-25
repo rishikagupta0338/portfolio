@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishika Gupta | Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #e8e2d9;
+      --warm-white: #f2ede8;
+      --bg-dark: #141210;
+      --ink: #0f0d0b;
+      --muted: #7a736c;
+      --accent: #b85c4a;
+      --accent2: #6b8c6e;
+      --stroke: rgba(15,13,11,0.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 4%;
+      background: rgba(232,226,217,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--stroke);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(1rem, 3vw, 2rem);
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      padding-top: 60px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+    }
+
+    /* Big editorial name — letter stack, no writing-mode tricks */
+    .hero-name {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .hero-name span {
+      font-family: var(--serif);
+      font-size: clamp(5rem, 8vw, 9rem);
+      font-weight: 300;
+      line-height: 1;
+      color: #7a736c;
+      -webkit-text-stroke: 2px rgba(15,13,11,0.22);
+      display: block;
+      text-align: center;
+      letter-spacing: 2;
+    }
+
+    /* Left column */
+    .hero-left {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-left h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-left h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-left p {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 36ch;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      transition: background 0.25s, color 0.25s;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--ink); color: var(--warm-white); }
+
+    .btn.filled { background: var(--accent); color: var(--warm-white); border-color: var(--accent); }
+    .btn.filled:hover { background: var(--ink); border-color: var(--ink); }
+
+    /* Right column — image */
+    .hero-right {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      position: relative;
+      overflow: hidden;
+      min-height: 60vw;
+    }
+
+    .hero-right img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: sepia(10%) contrast(1.05);
+    }
+
+    /* Placeholder when no image */
+    .hero-img-placeholder {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #d9d0c4 0%, #c2b5a3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-placeholder span {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 300;
+      color: rgba(26,23,20,0.15);
+      letter-spacing: 0.1em;
+    }
+
+    /* Collage strip */
+    .hero-collage {
+      grid-column: 1;
+      grid-row: 2;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 4rem);
+      padding-top: 0;
+    }
+
+    .collage-thumb {
+      width: clamp(60px, 8vw, 90px);
+      height: clamp(60px, 8vw, 90px);
+      object-fit: cover;
+      border: 2px solid var(--warm-white);
+      filter: sepia(15%);
+    }
+
+    .collage-thumb:nth-child(1) { transform: rotate(-8deg); }
+    .collage-thumb:nth-child(2) { transform: rotate(4deg) translateY(-8px); }
+    .collage-thumb:nth-child(3) { transform: rotate(-3deg); }
+
+    /* Placeholder thumbs */
+    .collage-placeholder {
+      width: clamp(60px, 8vw, 90px);
+      height: clamp(60px, 8vw, 90px);
+      background: var(--cream);
+      border: 1px solid var(--stroke);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--stroke);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 0.5px;
+      background: var(--stroke);
+      margin: 0 4%;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section {
+      padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 6%, 6rem);
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    #about .about-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    #about .about-text h2 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+
+    #about .about-text p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      max-width: 55ch;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5px;
+      background: var(--stroke);
+      margin-top: 2.5rem;
+      border: 0.5px solid var(--stroke);
+    }
+
+    .skill-chip {
+      background: var(--warm-white);
+      padding: 0.9rem 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    #projects { background: var(--ink); }
+
+    #projects .section-label { color: var(--accent); }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 0.5px solid rgba(255,255,255,0.08);
+    }
+
+    .project-card {
+      background: #1c1916;
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .project-card:hover { background: #231f1b; }
+
+    .project-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--warm-white);
+    }
+
+    .project-card p {
+      color: rgba(242,237,232,0.55);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border: 0.5px solid rgba(255,255,255,0.15);
+      color: rgba(242,237,232,0.5);
+    }
+
+    .project-link {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--accent);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .project-link:hover { opacity: 0.6; }
+
+    /* ── CONTACT ── */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: center;
+    }
+
+    .contact-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+    }
+
+    .contact-heading h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 0.5px solid var(--stroke);
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-row a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .contact-row a:hover { color: var(--accent); }
+
+    .contact-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.5rem 4%;
+      border-top: 0.5px solid var(--stroke);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        min-height: 100svh;
+      }
+
+      .hero-left {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 5rem 1.5rem 2rem;
+      }
+
+      .hero-right {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 60vw;
+        max-height: 55vw;
+      }
+
+      .hero-collage {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 1.5rem;
+      }
+
+      /* name stays centered but smaller */
+      .hero-name span {
+        font-size: clamp(2.5rem, 14vw, 5rem);
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+      }
+
+      #contact {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav ul { gap: 1rem; }
+      nav a { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Rishika Gupta</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+  <!-- Big editorial name — letter stack -->
+  <div class="hero-name" aria-hidden="true">
+    <span>R</span><span>I</span><span>S</span><span>H</span><span>I</span><span>K</span><span>A</span>
+  </div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <p class="hero-tag">Frontend Developer</p>
+    <h2>Building the <em>web</em><br>with intention.</h2>
+    <p>Clean interfaces, thoughtful code, and a love for design that feels both beautiful and real.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn filled">View Projects</a>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- RIGHT — replace src with your actual image path -->
+  <div class="hero-right">
+    
+       <img src="images/rishikaimage.png" alt="Rishika Gupta">
+     
+  </div>
+
+  <!-- COLLAGE STRIP — replace srcs with your images -->
+  <div class="hero-collage">
+    
+      <img class="collage-thumb" src="images/image2.png" alt="">
+      <img class="collage-thumb" src="images/rishikaimage.png" alt="">
+      <img class="collage-thumb" src="images/image2.png" alt="">
+    
+  </div>
+
+</header>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">About</p>
+  </div>
+  <div class="about-text">
+    <h2>Aspiring developer<br>with an <em>eye</em> for detail.</h2>
+    <p>
+      Hi, I'm Rishika — a frontend developer in the making, focused on clean UI, 
+      responsive design, and building real-world projects that look as good as they work.
+    </p>
+    <div class="skills-grid" style="margin-top:2rem;">
+      <div class="skill-chip">HTML & CSS</div>
+      <div class="skill-chip">JavaScript</div>
+      <div class="skill-chip">Java</div>
+      <div class="skill-chip">Oracle SQL</div>
+      <div class="skill-chip">Responsive Design</div>
+      <div class="skill-chip">UI / UX Thinking</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Selected Work</p>
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3>Library Management System</h3>
+      <p>
+        Desktop application to manage library operations — book issuing & returning, 
+        record management, and user tracking via a full database backend.
+      </p>
+      <div class="tech-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Oracle SQL</span>
+        <span class="tag">JDBC</span>
+      </div>
+     <a href="project-library.html" class="project-link">View Project →</a>
+    </div>
+
+    <!-- Add more project cards here as you build them -->
+    <div class="project-card" style="opacity:0.5;">
+      <div class="project-num">02</div>
+      <h3>Next Project</h3>
+      <p>Coming soon — currently in development.</p>
+      <div class="tech-tags">
+        <span class="tag">TBD</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-heading">
+    <p class="section-label">Contact</p>
+    <h2>Let's work<br><em>together.</em></h2>
+  </div>
+  <div>
+    <div class="contact-details">
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <a href="mailto:rishikagupta7736@gmail.com">rishikagupta7736@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">GitHub</span>
+        <a href="https://github.com/rishikagupta0338" target="_blank">github.com/rishika</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/rishika-gupta-83270140a" target="_blank">linkedin.com/in/rishika</a>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a href="mailto:rishikagupta7736@gmail.com" class="btn filled">Send Email</a>
+      <a href="RISHIKA_GUPTA_FlowCV_Resume_2026-04-18.pdf" class="btn" view>View Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Rishika Gupta</p>
+  <p>Frontend Developer · India</p>
+</footer>
+
+</body>
+</html>

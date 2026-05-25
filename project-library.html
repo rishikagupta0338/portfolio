@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System — Rishika Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f2ede8;
+      --warm: #e8e0d5;
+      --ink: #0f0d0b;
+      --muted: #7a736c;
+      --accent: #b85c4a;
+      --accent2: #6b8c6e;
+      --dark: #141210;
+      --stroke: rgba(15,13,11,0.1);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4%;
+      background: rgba(242,237,232,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--stroke);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 400;
+      letter-spacing: 0.08em; color: var(--ink); text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav a {
+      text-decoration: none; font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); transition: color 0.2s;
+    }
+    nav a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      padding-top: 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 5%, 5rem);
+      z-index: 2;
+      background: var(--warm)
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; margin-bottom: 3rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+    .back-link::before { content: '←'; font-size: 1rem; }
+
+    .project-tag {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+
+    .hero-left h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.5vw, 4.8rem);
+      font-weight: 300; line-height: 1.08; margin-bottom: 1.8rem;
+    }
+
+    .hero-left h1 em { font-style: italic; color: var(--accent2); }
+
+    .hero-desc {
+      font-size: clamp(0.9rem, 1.4vw, 1rem);
+      color: #6a8a6d; line-height: 1.85; max-width: 44ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-row {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      padding-top: 2rem; border-top: 0.5px solid var(--stroke);
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .meta-label {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meta-value { font-family: var(--serif); font-size: 1rem; font-weight: 400; }
+   
+    .hero {
+      overflow: hidden;
+      min-height: 100vh;
+      padding-bottom: 0;
+    }
+
+    /* Right: collage column — background same warm tone */
+  .hero-collage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+  padding-right: 60px;
+  background:#7a736c;
+}
+
+.card {
+  width: 480px;
+  height: 220px;   /* rectangle shape */
+  background: #dcd6f5;
+  border-radius: 6px;
+  border: 6px solid #fff;
+  box-shadow: 
+    0 8px 20px rgba(0,0,0,0.12),
+    0 2px 6px rgba(0,0,0,0.08);
+  overflow: hidden;   /* IMPORTANT */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+ .card img {
+  width: 100%;
+  height: 100%;              /* 👈 IMPORTANT */
+
+  object-fit: cover;         /* 👈 fills card */
+  object-position: center 19%; /* 👈 adjust focus */
+
+  display: block;
+}
+
+/* Welcome screen (text centered) */
+.card:nth-child(1) img {
+  object-position: center 28%;
+}
+
+/* Login screen (inputs in middle) */
+.card:nth-child(2) img {
+  object-position: center 50%;
+}
+
+/* Menu/dashboard (usually top-heavy UI) */
+.card:nth-child(3) img {
+  object-position: center 10%;
+}
+
+.card img {
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+  
+.card:nth-child(1) { margin-right: 20px; }
+.card:nth-child(2) { margin-right: 0; }
+.card:nth-child(3) { margin-right: 30px; }
+ 
+    /* ── DIVIDER ── */
+    .divider { height: 0.5px; background: var(--stroke); margin: 0 4%; }
+
+    /* ── DESCRIPTION SECTION ── */
+    .desc-section {
+      padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6%, 6rem);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .desc-body h2 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .desc-body h2 em { font-style: italic; color: var(--accent); }
+
+    .desc-body p {
+      color: var(--muted); line-height: 1.9;
+      font-size: clamp(0.9rem, 1.4vw, 1rem);
+      margin-bottom: 1.2rem; max-width: 60ch;
+    }
+
+    /* ── SCREENSHOTS GRID ── */
+    .screens-section {
+      background: var(--dark);
+      padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6%, 6rem);
+    }
+
+    .screens-section .section-label { color: var(--accent); margin-bottom: 3rem; display: block; }
+
+    .screens-section h2 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 300; color: var(--cream); margin-bottom: 3rem;
+    }
+    .screens-section h2 em { font-style: italic; color: var(--accent2); }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .screen-card {
+      background: #1c1916;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .screen-card img {
+      width: 100%; height: 200px;
+      object-fit: cover; object-position: top;
+      display: block;
+      filter: sepia(10%) brightness(0.95);
+      transition: transform 0.4s ease, filter 0.3s;
+    }
+
+    .screen-card:hover img {
+      transform: scale(1.04);
+      filter: sepia(0%) brightness(1.05);
+    }
+
+    .screen-label {
+      padding: 0.9rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(242,237,232,0.5);
+      background: #1c1916;
+      border-top: 0.5px solid rgba(255,255,255,0.06);
+    }
+
+    /* wide card spans 2 cols */
+    .screen-card.wide {
+      grid-column: span 2;
+    }
+    .screen-card.wide img { height: 220px; }
+
+    /* ── TECH STACK ── */
+    .tech-section {
+      padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6%, 6rem);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5px;
+      background: var(--stroke);
+      border: 0.5px solid var(--stroke);
+    }
+
+    .tech-card {
+      background: var(--cream);
+      padding: 1.6rem 1.4rem;
+      transition: background 0.2s;
+    }
+    .tech-card:hover { background: var(--warm); }
+
+    .tech-icon {
+      font-size: 1.6rem; margin-bottom: 0.8rem; display: block;
+    }
+
+    .tech-card h4 {
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 400;
+      margin-bottom: 0.4rem;
+    }
+
+    .tech-card p {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.6;
+    }
+
+    /* ── FEATURES ── */
+    .features-section {
+      background: var(--warm);
+      padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6%, 6rem);
+    }
+
+    .features-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .feature-item {
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.6);
+      border: 0.5px solid var(--stroke);
+    }
+
+    .feature-num {
+      font-family: var(--serif); font-size: 2rem; font-weight: 300;
+      color: var(--stroke); margin-bottom: 0.8rem; line-height: 1;
+    }
+
+    .feature-item h4 {
+      font-size: 0.85rem; letter-spacing: 0.05em; margin-bottom: 0.4rem;
+    }
+
+    .feature-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── FOOTER / CTA ── */
+    .cta-section {
+      background: var(--dark);
+      padding: clamp(4rem, 8vw, 7rem) clamp(2rem, 6%, 6rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 2rem;
+    }
+
+    .cta-section h2 {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300; color: var(--cream); line-height: 1.1;
+    }
+    .cta-section h2 em { font-style: italic; color: var(--accent); }
+
+    .cta-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; text-decoration: none;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.85rem 2rem; cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .btn-outline {
+      border: 1px solid rgba(242,237,232,0.3); color: var(--cream); background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--cream); background: rgba(242,237,232,0.08); }
+    .btn-filled {
+      background: var(--accent); color: var(--cream); border: 1px solid var(--accent);
+    }
+    .btn-filled:hover { background: transparent; color: var(--accent); }
+
+    footer {
+      padding: 1.5rem 4%;
+      border-top: 0.5px solid var(--stroke);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(10,8,6,0.92); align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 88vh; object-fit: contain;
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 1.8rem; color: rgba(255,255,255,0.5); cursor: pointer;
+      background: none; border: none; transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: #fff; }
+    .lightbox-caption {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+      .hero-collage { min-height: 55vw; }
+      .collage-strip { width: 160%; }
+      .desc-section, .tech-section, .features-inner { grid-template-columns: 1fr; }
+      .screens-grid { grid-template-columns: 1fr 1fr; }
+      .screen-card.wide { grid-column: span 1; }
+      .features-grid { grid-template-columns: 1fr; }
+      .cta-section { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .screens-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 1rem; }
+      .tech-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-left > * {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+    .hero-left > *:nth-child(6) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Rishika Gupta</a>
+  <ul>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+  <!-- LEFT: title + meta -->
+  <div class="hero-left">
+    <a href="index.html" class="back-link">Back to Portfolio</a>
+    <p class="project-tag">Case Study · 2024</p>
+    <h1>Library<br><em>Management</em><br>System</h1>
+    <p class="hero-desc">
+      A full-featured desktop application built to digitise and streamline library operations —
+      from student registration and book cataloguing to fine calculation and employee payroll.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Solo Developer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">Java · SQL · JDBC</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Type</span>
+        <span class="meta-value">Desktop App</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: diagonal collage -->
+  <div class="hero-collage">
+    <div class="hero-collage">
+  <div class="card">
+    <img src="images/welcome.png">
+  </div>
+
+  <div class="card">
+    <img src="images/login.png">
+  </div>
+
+  <div class="card">
+    <img src="images/menu.png">
+  </div>
+</div>
+    
+
+</header>
+
+<div class="divider"></div>
+
+<!-- DESCRIPTION -->
+<section class="desc-section">
+  <div>
+    <p class="section-label">Overview</p>
+  </div>
+  <div class="desc-body">
+    <h2>Built to make <em>library ops</em><br>effortless.</h2>
+    <p>
+      This desktop application was designed and developed entirely in Java, using Oracle SQL as the 
+      backend database and JDBC for seamless connectivity. The goal was to replace manual, 
+      paper-based library processes with a structured, reliable system.
+    </p>
+    <p>
+      The system covers the complete library workflow — from the moment a student is registered 
+      and a book is catalogued, through issuing and returning, all the way to fine calculation 
+      for overdue returns and employee salary management.
+    </p>
+    <p>
+      Each module was built with a clear form-based interface that allows librarians to add, 
+      update, search, and delete records with a single click — making daily operations fast 
+      and error-free.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCREENSHOT GRID -->
+<section class="screens-section">
+  <span class="section-label">Screens</span>
+  <h2>Every module,<br><em>designed & working.</em></h2>
+
+  <div class="screens-grid">
+
+    <div class="screen-card wide" onclick="openLight('images/welcome.png','Welcome Page')">
+      <img src="images/welcome.png" alt="Welcome Page">
+      <div class="screen-label">Welcome Page</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/login.png','Login Page')">
+      <img src="images/login.png" alt="Login">
+      <div class="screen-label">Login</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/menu.png','Menu / Dashboard')">
+      <img src="images/menu.png" alt="Menu">
+      <div class="screen-label">Menu / Dashboard</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/studentdetails.png','Student Details')">
+      <img src="images/studentdetails.png" alt="Student Details">
+      <div class="screen-label">Student Details</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/bookdetail.png','Book Detail')">
+      <img src="images/bookdetail.png" alt="Book Detail">
+      <div class="screen-label">Book Detail</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/issuedetail.png','Book Issue Details')">
+      <img src="images/issuedetail.png" alt="Issue Details">
+      <div class="screen-label">Book Issue Details</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/returndetail.png','Book Return Details')">
+      <img src="images/returndetail.png" alt="Return Details">
+      <div class="screen-label">Book Return Details</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/register.png','Cash Register')">
+      <img src="images/register.png" alt="Cash Register">
+      <div class="screen-label">Cash Register</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/emp.png','Employee Details')">
+      <img src="images/emp.png" alt="Employee Details">
+      <div class="screen-label">Employee Details</div>
+    </div>
+
+    <div class="screen-card" onclick="openLight('images/salary.png','Employee Salary')">
+      <img src="images/salary.png" alt="Salary">
+      <div class="screen-label">Employee Salary</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="tech-section">
+  <div>
+    <p class="section-label">Tech Stack</p>
+  </div>
+  <div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="tech-icon">☕</span>
+        <h4>Java</h4>
+        <p>Core application logic, GUI via Swing, and all form-based interactions built in Java.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🗄️</span>
+        <h4>Oracle SQL</h4>
+        <p>Relational database for storing all student, book, transaction, and employee records.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🔗</span>
+        <h4>JDBC</h4>
+        <p>Java Database Connectivity bridge linking the application directly to the Oracle DB.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🖥️</span>
+        <h4>Java Swing</h4>
+        <p>Desktop GUI framework used to design all form windows, menus, and action buttons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-inner">
+    <div>
+      <p class="section-label">Features</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <h4>Student Management</h4>
+        <p>Register students with full personal details, roll number, course, and admission info.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <h4>Book Catalogue</h4>
+        <p>Add, edit, and delete book records including author, publication, price, and purchase date.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <h4>Issue & Return</h4>
+        <p>Track book issue and return per student with due dates and automated overdue tracking.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">04</div>
+        <h4>Fine Calculation</h4>
+        <p>Auto-compute overdue days, fine per day, and total fine with a cash register invoice.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">05</div>
+        <h4>Employee Module</h4>
+        <p>Manage librarian and staff records — designation, join date, contact, and marital status.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">06</div>
+        <h4>Salary Management</h4>
+        <p>Calculate total salary with breakdowns for TA, DA, HRA, PF, and basic pay per employee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Want to see<br>the <em>code?</em></h2>
+  <div class="cta-btns">
+    <a href="#" class="btn btn-filled">View on GitHub</a>
+    <a href="index.html#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Rishika Gupta</p>
+  <a href="index.html" style="font-size:0.75rem;color:var(--muted);text-decoration:none;letter-spacing:0.08em;">← Back to Portfolio</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLight(event)">
+  <button class="lightbox-close" onclick="closeLightBtn()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox-caption" id="lightbox-cap"></p>
+</div>
+
+<script>
+  function openLight(src, caption) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-cap').textContent = caption;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightBtn() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeLight(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightBtn();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightBtn(); });
+</script>
+
+</body>
+</html>
